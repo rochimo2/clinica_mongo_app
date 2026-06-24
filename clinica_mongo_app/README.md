@@ -1,0 +1,6 @@
+## Conclusión
+
+La comunicación cliente-servidor en este proyecto presentó un desafío particular: Django está diseñado para hablar con bases relacionales mediante su ORM, pero acá la base de dastos es MongoDB Atlas, accedido a través de la red mediante una URI de conexión (MONGODB_URI). Esto obligó a desacoplar dos capas que normalmente van juntas en Django: las tablas internas del framework (sesiones, mensajes) siguen en SQLite, mientras que las colecciones de negocio (sucursales, médicos, pacientes, turnos, historial clínico) se comunican con un servidor remoto distinto, gestionado por MongoEngine como intermediario.
+
+
+Se eligió hacer el backend en Python con Django como framework por tener experiencia previa, donde los modelos se definen como tablas con filas, claves foráneas y joins. Acá ese enfoque cambia de raíz: en vez de definir tablas relacionadas por claves foráneas, los modelos se definen como documentos, y hay que decidir explícitamente si los datos relacionados van embebidos dentro del mismo documento (como ObraSocial dentro de Paciente) o referenciados entre colecciones (como Turno apuntando a Medico, Paciente y Sucursal). Esa decisión de modelado en MongoDB hay que pensarla activamente para cada relación.

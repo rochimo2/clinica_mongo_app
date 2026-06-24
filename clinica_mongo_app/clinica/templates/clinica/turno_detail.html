@@ -1,0 +1,17 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Detalle de turno{% endblock %}
+{% block contenido %}
+<h1>Turno {{ instancia.fecha_hora }}</h1>
+<div class="form-box">
+    <p><strong>Paciente:</strong> {{ instancia.paciente_id.nombre }}</p>
+    <p><strong>Médico:</strong> {{ instancia.medico_id.nombre }}</p>
+    <p><strong>Sucursal:</strong> {{ instancia.sucursal_id.nombre }}</p>
+    <p><strong>Fecha y hora:</strong> {{ instancia.fecha_hora }}</p>
+    <p><strong>Estado:</strong> {{ instancia.estado }}</p>
+    <p><strong>Vigente:</strong> {% if instancia.activo %}Sí{% else %}No{% endif %}</p>
+</div>
+<div class="toolbar">
+    <a class="btn btn-edit" href="{% url 'turno_update' instancia.id %}">Editar</a>
+    <a class="btn btn-primary" href="{% url 'turno_list' %}">Volver al listado</a>
+</div>
+{% endblock %}

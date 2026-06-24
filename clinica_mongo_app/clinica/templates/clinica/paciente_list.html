@@ -1,0 +1,47 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Pacientes{% endblock %}
+{% block contenido %}
+<h1>Pacientes</h1>
+<div class="toolbar">
+    <a class="btn btn-primary" href="{% url 'paciente_create' %}">+ Nuevo paciente</a>
+    <a href="?inactivos={% if mostrar_inactivos %}0{% else %}1{% endif %}">
+        {% if mostrar_inactivos %}Ver solo activos{% else %}Ver también inactivos{% endif %}
+    </a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th><th>DNI</th><th>Teléfono</th><th>Obra social</th><th>Últ. diagnóstico</th><th>Estado</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in objetos %}
+        <tr class="{% if not p.activo %}inactivo{% endif %}">
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.dni }}</td>
+            <td>{{ p.telefono }}</td>
+            <td>{{ p.obra_social.nombre }}</td>
+            <td>{{ p.historial_resumen.ultimo_diagnostico|default:"-" }}</td>
+            <td>{% if p.activo %}Activo{% else %}Baja{% endif %}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url 'paciente_detail' p.id %}">Ver</a>
+                <a class="btn btn-edit" href="{% url 'paciente_update' p.id %}">Editar</a>
+                {% if p.activo %}
+                <form class="inline" method="post" action="{% url 'paciente_baja' p.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Dar de baja</button>
+                </form>
+                {% else %}
+                <form class="inline" method="post" action="{% url 'paciente_reactivar' p.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success" type="submit">Reactivar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No hay pacientes para mostrar.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

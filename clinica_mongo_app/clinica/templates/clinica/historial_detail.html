@@ -1,0 +1,19 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Detalle de atención{% endblock %}
+{% block contenido %}
+<h1>Atención {{ instancia.fecha_atencion }}</h1>
+<div class="form-box">
+    <p><strong>Paciente:</strong> {{ instancia.paciente_id.nombre }}</p>
+    <p><strong>Médico:</strong> {{ instancia.medico_id.nombre }}</p>
+    <p><strong>Fecha atención:</strong> {{ instancia.fecha_atencion }}</p>
+    <p><strong>Diagnóstico:</strong> {{ instancia.diagnostico|default:"-" }}</p>
+    <p><strong>Observaciones:</strong> {{ instancia.observaciones|default:"-" }}</p>
+    <p><strong>Receta - medicamento:</strong> {{ instancia.receta_embebida.medicamento|default:"-" }}</p>
+    <p><strong>Receta - frecuencia:</strong> {{ instancia.receta_embebida.frecuencia|default:"-" }}</p>
+    <p><strong>Estado:</strong> {% if instancia.activo %}Activo{% else %}Baja{% endif %}</p>
+</div>
+<div class="toolbar">
+    <a class="btn btn-edit" href="{% url 'historial_update' instancia.id %}">Editar</a>
+    <a class="btn btn-primary" href="{% url 'historial_list' %}">Volver al listado</a>
+</div>
+{% endblock %}

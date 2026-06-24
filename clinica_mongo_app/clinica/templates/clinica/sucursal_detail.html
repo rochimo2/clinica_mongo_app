@@ -1,0 +1,15 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Detalle de sucursal{% endblock %}
+{% block contenido %}
+<h1>{{ instancia.nombre }}</h1>
+<div class="form-box">
+    <p><strong>Dirección:</strong> {{ instancia.direccion|default:"-" }}</p>
+    <p><strong>Teléfono:</strong> {{ instancia.telefono|default:"-" }}</p>
+    <p><strong>Consultorios:</strong> {{ instancia.consultorios|join:", "|default:"-" }}</p>
+    <p><strong>Estado:</strong> {% if instancia.activo %}Activa{% else %}Baja{% endif %}</p>
+</div>
+<div class="toolbar">
+    <a class="btn btn-edit" href="{% url 'sucursal_update' instancia.id %}">Editar</a>
+    <a class="btn btn-primary" href="{% url 'sucursal_list' %}">Volver al listado</a>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Médicos{% endblock %}
+{% block contenido %}
+<h1>Médicos</h1>
+<div class="toolbar">
+    <a class="btn btn-primary" href="{% url 'medico_create' %}">+ Nuevo médico</a>
+    <a href="?inactivos={% if mostrar_inactivos %}0{% else %}1{% endif %}">
+        {% if mostrar_inactivos %}Ver solo activos{% else %}Ver también inactivos{% endif %}
+    </a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th><th>Especialidad</th><th>Matrícula</th><th>Sucursal</th><th>Estado</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in objetos %}
+        <tr class="{% if not m.activo %}inactivo{% endif %}">
+            <td>{{ m.nombre }}</td>
+            <td>{{ m.especialidad }}</td>
+            <td>{{ m.matricula }}</td>
+            <td>{{ m.sucursal_id.nombre }}</td>
+            <td>{% if m.activo %}Activo{% else %}Baja{% endif %}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url 'medico_detail' m.id %}">Ver</a>
+                <a class="btn btn-edit" href="{% url 'medico_update' m.id %}">Editar</a>
+                {% if m.activo %}
+                <form class="inline" method="post" action="{% url 'medico_baja' m.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Dar de baja</button>
+                </form>
+                {% else %}
+                <form class="inline" method="post" action="{% url 'medico_reactivar' m.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success" type="submit">Reactivar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No hay médicos para mostrar.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

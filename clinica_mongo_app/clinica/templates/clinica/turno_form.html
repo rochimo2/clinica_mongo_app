@@ -1,0 +1,13 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Turno{% endblock %}
+{% block contenido %}
+<h1>{% if instancia %}Editar turno{% else %}Nuevo turno{% endif %}</h1>
+<div class="form-box">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn" href="{% url 'turno_list' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

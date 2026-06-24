@@ -1,0 +1,13 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Sistema de Gestión de Turnos e Historias Clínicas</h1>
+<p>Demo de aplicación Django + MongoDB (MongoEngine) con baja lógica en todas las colecciones.</p>
+<ul>
+    <li><a href="{% url 'sucursal_list' %}">Sucursales</a></li>
+    <li><a href="{% url 'medico_list' %}">Médicos</a></li>
+    <li><a href="{% url 'paciente_list' %}">Pacientes</a></li>
+    <li><a href="{% url 'turno_list' %}">Turnos</a></li>
+    <li><a href="{% url 'historial_list' %}">Historial Clínico</a></li>
+</ul>
+{% endblock %}

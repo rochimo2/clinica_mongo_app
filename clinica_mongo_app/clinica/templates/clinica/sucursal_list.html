@@ -1,0 +1,46 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Sucursales{% endblock %}
+{% block contenido %}
+<h1>Sucursales</h1>
+<div class="toolbar">
+    <a class="btn btn-primary" href="{% url 'sucursal_create' %}">+ Nueva sucursal</a>
+    <a href="?inactivos={% if mostrar_inactivos %}0{% else %}1{% endif %}">
+        {% if mostrar_inactivos %}Ver solo activas{% else %}Ver también inactivas{% endif %}
+    </a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Consultorios</th><th>Estado</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in objetos %}
+        <tr class="{% if not s.activo %}inactivo{% endif %}">
+            <td>{{ s.nombre }}</td>
+            <td>{{ s.direccion }}</td>
+            <td>{{ s.telefono }}</td>
+            <td>{{ s.consultorios|join:", " }}</td>
+            <td>{% if s.activo %}Activa{% else %}Baja{% endif %}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url 'sucursal_detail' s.id %}">Ver</a>
+                <a class="btn btn-edit" href="{% url 'sucursal_update' s.id %}">Editar</a>
+                {% if s.activo %}
+                <form class="inline" method="post" action="{% url 'sucursal_baja' s.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Dar de baja</button>
+                </form>
+                {% else %}
+                <form class="inline" method="post" action="{% url 'sucursal_reactivar' s.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success" type="submit">Reactivar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No hay sucursales para mostrar.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

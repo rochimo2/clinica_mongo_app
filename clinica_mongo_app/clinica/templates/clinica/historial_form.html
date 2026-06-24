@@ -1,0 +1,13 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Historial Clínico{% endblock %}
+{% block contenido %}
+<h1>{% if instancia %}Editar atención{% else %}Nueva atención{% endif %}</h1>
+<div class="form-box">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn" href="{% url 'historial_list' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Detalle de médico{% endblock %}
+{% block contenido %}
+<h1>{{ instancia.nombre }}</h1>
+<div class="form-box">
+    <p><strong>Especialidad:</strong> {{ instancia.especialidad|default:"-" }}</p>
+    <p><strong>Matrícula:</strong> {{ instancia.matricula|default:"-" }}</p>
+    <p><strong>Email:</strong> {{ instancia.email|default:"-" }}</p>
+    <p><strong>Sucursal:</strong> {{ instancia.sucursal_id.nombre|default:"-" }}</p>
+    <p><strong>Estado:</strong> {% if instancia.activo %}Activo{% else %}Baja{% endif %}</p>
+</div>
+<div class="toolbar">
+    <a class="btn btn-edit" href="{% url 'medico_update' instancia.id %}">Editar</a>
+    <a class="btn btn-primary" href="{% url 'medico_list' %}">Volver al listado</a>
+</div>
+{% endblock %}

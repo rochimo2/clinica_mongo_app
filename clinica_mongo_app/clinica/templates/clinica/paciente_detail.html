@@ -1,0 +1,21 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Detalle de paciente{% endblock %}
+{% block contenido %}
+<h1>{{ instancia.nombre }}</h1>
+<div class="form-box">
+    <p><strong>DNI:</strong> {{ instancia.dni }}</p>
+    <p><strong>Fecha de nacimiento:</strong> {{ instancia.fecha_nacimiento|default:"-" }}</p>
+    <p><strong>Teléfono:</strong> {{ instancia.telefono|default:"-" }}</p>
+    <p><strong>Obra social:</strong> {{ instancia.obra_social.nombre|default:"-" }}</p>
+    <p><strong>Plan:</strong> {{ instancia.obra_social.plan|default:"-" }}</p>
+    <p><strong>Número de afiliado:</strong> {{ instancia.obra_social.numero_afiliado|default:"-" }}</p>
+    <p><strong>Cantidad de atenciones:</strong> {{ instancia.historial_resumen.cantidad_atenciones }}</p>
+    <p><strong>Fecha última visita:</strong> {{ instancia.historial_resumen.fecha_ultima_visita|default:"-" }}</p>
+    <p><strong>Último diagnóstico:</strong> {{ instancia.historial_resumen.ultimo_diagnostico|default:"-" }}</p>
+    <p><strong>Estado:</strong> {% if instancia.activo %}Activo{% else %}Baja{% endif %}</p>
+</div>
+<div class="toolbar">
+    <a class="btn btn-edit" href="{% url 'paciente_update' instancia.id %}">Editar</a>
+    <a class="btn btn-primary" href="{% url 'paciente_list' %}">Volver al listado</a>
+</div>
+{% endblock %}

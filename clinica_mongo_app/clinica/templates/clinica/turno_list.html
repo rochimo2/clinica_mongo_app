@@ -1,0 +1,46 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Turnos{% endblock %}
+{% block contenido %}
+<h1>Turnos</h1>
+<div class="toolbar">
+    <a class="btn btn-primary" href="{% url 'turno_create' %}">+ Nuevo turno</a>
+    <a href="?inactivos={% if mostrar_inactivos %}0{% else %}1{% endif %}">
+        {% if mostrar_inactivos %}Ver solo vigentes{% else %}Ver también cancelados{% endif %}
+    </a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Paciente</th><th>Médico</th><th>Sucursal</th><th>Fecha y hora</th><th>Estado</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in objetos %}
+        <tr class="{% if not t.activo %}inactivo{% endif %}">
+            <td>{{ t.paciente_id.nombre }}</td>
+            <td>{{ t.medico_id.nombre }}</td>
+            <td>{{ t.sucursal_id.nombre }}</td>
+            <td>{{ t.fecha_hora }}</td>
+            <td>{{ t.estado }}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url 'turno_detail' t.id %}">Ver</a>
+                <a class="btn btn-edit" href="{% url 'turno_update' t.id %}">Editar</a>
+                {% if t.activo %}
+                <form class="inline" method="post" action="{% url 'turno_cancelar' t.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Cancelar turno</button>
+                </form>
+                {% else %}
+                <form class="inline" method="post" action="{% url 'turno_reactivar' t.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success" type="submit">Reactivar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No hay turnos para mostrar.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

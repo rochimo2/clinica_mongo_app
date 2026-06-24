@@ -1,0 +1,13 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Sucursal{% endblock %}
+{% block contenido %}
+<h1>{% if instancia %}Editar sucursal{% else %}Nueva sucursal{% endif %}</h1>
+<div class="form-box">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn" href="{% url 'sucursal_list' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

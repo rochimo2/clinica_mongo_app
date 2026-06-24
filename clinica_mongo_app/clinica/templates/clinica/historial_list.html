@@ -1,0 +1,47 @@
+{% extends "clinica/base.html" %}
+{% block titulo %}Historial Clínico{% endblock %}
+{% block contenido %}
+<h1>Historial Clínico</h1>
+<div class="toolbar">
+    <a class="btn btn-primary" href="{% url 'historial_create' %}">+ Nueva atención</a>
+    <a href="?inactivos={% if mostrar_inactivos %}0{% else %}1{% endif %}">
+        {% if mostrar_inactivos %}Ver solo activos{% else %}Ver también dados de baja{% endif %}
+    </a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Paciente</th><th>Médico</th><th>Fecha atención</th><th>Diagnóstico</th><th>Receta</th><th>Estado</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in objetos %}
+        <tr class="{% if not h.activo %}inactivo{% endif %}">
+            <td>{{ h.paciente_id.nombre }}</td>
+            <td>{{ h.medico_id.nombre }}</td>
+            <td>{{ h.fecha_atencion }}</td>
+            <td>{{ h.diagnostico }}</td>
+            <td>{{ h.receta_embebida.medicamento }} - {{ h.receta_embebida.frecuencia }}</td>
+            <td>{% if h.activo %}Activo{% else %}Baja{% endif %}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url 'historial_detail' h.id %}">Ver</a>
+                <a class="btn btn-edit" href="{% url 'historial_update' h.id %}">Editar</a>
+                {% if h.activo %}
+                <form class="inline" method="post" action="{% url 'historial_baja' h.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Dar de baja</button>
+                </form>
+                {% else %}
+                <form class="inline" method="post" action="{% url 'historial_reactivar' h.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-success" type="submit">Reactivar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No hay registros para mostrar.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
